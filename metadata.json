@@ -1,0 +1,6 @@
+{
+  "name": "RawLoop",
+  "description": "Tripura's agricultural waste, natural raw-material, fresh produce, and delivery marketplace. Waste to Worth. Connect, Trade, Deliver.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

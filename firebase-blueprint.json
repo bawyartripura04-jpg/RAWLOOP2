@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered RawLoop user profile with role selection and Tripura location details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "countryCode": { "type": "string", "maxLength": 10 },
+        "businessName": { "type": "string", "maxLength": 120 },
+        "farmName": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "district": { "type": "string", "maxLength": 60 },
+        "state": { "type": "string", "maxLength": 60 },
+        "preferredLocation": { "type": "string", "maxLength": 160 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "activeRole": { "type": "string", "enum": ["seller", "buyer", "driver"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "district", "state", "activeRole", "createdAt", "updatedAt"]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "Agricultural waste, natural raw material, or fresh produce listing.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "sellerBusinessName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["waste", "natural", "produce"] },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "enum": ["Kilogram", "Quintal", "Tonne", "Piece", "Bag", "Other"] },
+        "priceType": { "type": "string", "enum": ["fixed", "negotiable", "contact"] },
+        "price": { "type": "number" },
+        "condition": { "type": "string", "maxLength": 80 },
+        "images": { "type": "array" },
+        "primaryImageIndex": { "type": "number" },
+        "collectionLocation": { "type": "string", "maxLength": 240 },
+        "district": { "type": "string", "maxLength": 60 },
+        "state": { "type": "string", "maxLength": 60 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "pickupAvailable": { "type": "boolean" },
+        "deliveryAvailable": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "active", "pending", "inactive", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "title", "category", "quantity", "unit", "priceType", "district", "state", "status", "createdAt", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Buyer inquiry sent to a seller regarding a listing.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "maxLength": 128 },
+        "listingTitle": { "type": "string", "maxLength": 140 },
+        "buyerId": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "requestedQuantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "offeredPrice": { "type": "number" },
+        "message": { "type": "string", "maxLength": 1500 },
+        "needsTransport": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "closed"] },
+        "sellerResponse": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "listingTitle", "buyerId", "buyerName", "sellerId", "sellerName", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-to-1 conversation thread between two RawLoop participants.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "listingTitle": { "type": "string", "maxLength": 140 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "participantNames", "lastMessage", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Message inside a private RawLoop conversation.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "text", "createdAt"]
+    },
+    "Favourite": {
+      "title": "Favourite",
+      "description": "Buyer saved listing reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "listingTitle": { "type": "string", "maxLength": 140 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "listingId", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for inquiries, messages, or deliveries.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 400 },
+        "type": { "type": "string", "enum": ["inquiry", "message", "delivery", "system"] },
+        "read": { "type": "boolean" },
+        "linkTab": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "senderId", "title", "body", "type", "read", "createdAt"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Driver registration and vehicle profile for RawLoop logistics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 200 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "vehicleType": { "type": "string", "maxLength": 80 },
+        "registrationNumber": { "type": "string", "maxLength": 40 },
+        "capacityKg": { "type": "number" },
+        "operatingDistrict": { "type": "string", "maxLength": 60 },
+        "serviceArea": { "type": "string", "maxLength": 240 },
+        "documentUrl": { "type": "string", "maxLength": 1000 },
+        "licenseNumber": { "type": "string", "maxLength": 60 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected", "suspended"] },
+        "completedTrips": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "phone", "vehicleType", "registrationNumber", "capacityKg", "operatingDistrict", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "DeliveryRequest": {
+      "title": "DeliveryRequest",
+      "description": "Transportation request connecting buyers/sellers with RawLoop drivers.",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string", "maxLength": 128 },
+        "requesterName": { "type": "string", "maxLength": 120 },
+        "requesterPhone": { "type": "string", "maxLength": 30 },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "materialName": { "type": "string", "maxLength": 140 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "requiredVehicleType": { "type": "string", "maxLength": 80 },
+        "pickupLocation": { "type": "string", "maxLength": 240 },
+        "pickupDistrict": { "type": "string", "maxLength": 60 },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "destinationLocation": { "type": "string", "maxLength": 240 },
+        "destinationDistrict": { "type": "string", "maxLength": 60 },
+        "destinationLat": { "type": "number" },
+        "destinationLng": { "type": "number" },
+        "preferredDate": { "type": "string", "maxLength": 40 },
+        "instructions": { "type": "string", "maxLength": 1000 },
+        "agreedFare": { "type": "number" },
+        "driverId": { "type": "string", "maxLength": 128 },
+        "driverName": { "type": "string", "maxLength": 120 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "requested",
+            "available",
+            "assigned",
+            "accepted",
+            "pickup_in_progress",
+            "picked_up",
+            "in_transit",
+            "delivered",
+            "cancelled"
+          ]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterId", "requesterName", "materialName", "quantity", "unit", "pickupLocation", "destinationLocation", "status", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User-submitted report on a listing or account for admin review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "reporterName": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "enum": ["listing", "user", "driver"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "targetTitle": { "type": "string", "maxLength": 140 },
+        "reason": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Audit log record of administrative moderation and verification actions.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string", "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 160 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "action", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Privileged admin membership marker.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "User" },
+      "description": "Private user account profiles."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "Listing" },
+      "description": "Marketplace listings for agricultural waste, natural raw materials, and fresh produce."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "Inquiry" },
+      "description": "Buyer-to-seller inquiries."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "Conversation" },
+      "description": "Private conversation threads between two participants."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "Message" },
+      "description": "Messages inside a private conversation."
+    },
+    "/favourites/{favouriteId}": {
+      "schema": { "$ref": "Favourite" },
+      "description": "Saved listings per buyer."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "Notification" },
+      "description": "Per-user in-app notifications."
+    },
+    "/drivers/{driverId}": {
+      "schema": { "$ref": "Driver" },
+      "description": "Driver vehicle and verification records."
+    },
+    "/deliveryRequests/{requestId}": {
+      "schema": { "$ref": "DeliveryRequest" },
+      "description": "Delivery and logistics requests."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "Report" },
+      "description": "Moderation reports submitted by users."
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "AdminLog" },
+      "description": "Administrative action audit logs."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "AdminRecord" },
+      "description": "Server/console-managed administrator IDs."
+    }
+  }
+}
